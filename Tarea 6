@@ -1,0 +1,466 @@
+===============================================================
+=== EJERCICIO 0 - DEL POZO JOEL - CALCULO PRECIO FINAL ========
+===============================================================
+
+#include <iostream>
+using namespace std;
+
+/*
+Descripcion: Calcula el precio final de un producto aplicando descuentos por promocion (15%)
+y por cliente frecuente (10%). Usa funciones que retornan double.
+*/
+
+double calcularDescuento(double precio, double porcentaje){
+    return precio * porcentaje;
+}
+
+double calcularPrecioFinal(double precioBase, double porcPromo, double porcCliente){
+    double descuentoPromo = calcularDescuento(precioBase, porcPromo);
+    double descuentoCliente = calcularDescuento(precioBase, porcCliente);
+
+    cout << "Descuento por promocion: $" << descuentoPromo << endl;
+    cout << "Descuento por cliente frecuente: $" << descuentoCliente << endl;
+
+    return precioBase - descuentoPromo - descuentoCliente;
+}
+
+int main(){
+    double precioBase, porcPromo, porcCliente;
+
+    cout << "Ejercicio 0 - Calculo precio final" << endl << endl;
+
+    cout << "Ingrese precio base: ";
+    cin >> precioBase;
+
+    cout << "Ingrese porcentaje promocion: ";
+    cin >> porcPromo;
+
+    cout << "Ingrese porcentaje cliente frecuente: ";
+    cin >> porcCliente;
+
+    double precioFinal = calcularPrecioFinal(precioBase, porcPromo, porcCliente);
+
+    cout << "Precio final: $" << precioFinal << endl;
+
+    return 0;
+}
+
+---------------------------------------------------------------
+
+
+
+
+===============================================================
+=== EJERCICIO 1 - DEL POZO JOEL - MOSTRAR 5 NUMEROS ===========
+===============================================================
+
+#include <iostream>
+using namespace std;
+
+/*
+Descripcion: Ingresar y mostrar 5 numeros enteros usando una funcion void.
+*/
+
+void mostrar(int arreglo[], int tam){
+    cout << "Valores: ";
+    for(int i = 0; i < tam; i++){
+        cout << arreglo[i] << " ";
+    }
+    cout << endl;
+}
+
+int main(){
+    int arreglo[5];
+
+    cout << "Ejercicio 1 - Mostrar arreglo" << endl;
+
+    for(int i = 0; i < 5; i++){
+        cout << "Ingrese un numero: ";
+        cin >> arreglo[i];
+    }
+
+    mostrar(arreglo, 5);
+
+    return 0;
+}
+
+---------------------------------------------------------------
+
+
+
+
+===============================================================
+=== EJERCICIO 2 - DEL POZO JOEL - CALIFICACIONES ==============
+===============================================================
+
+#include <iostream>
+using namespace std;
+
+/*
+Descripcion: Solicita calificaciones de 4 estudiantes y las muestra.
+*/
+
+void mostrarNotas(int notas[], int tam){
+    cout << "Notas: ";
+    for(int i = 0; i < tam; i++){
+        cout << notas[i] << " ";
+    }
+    cout << endl;
+}
+
+int main(){
+    int notas[4];
+
+    cout << "Ejercicio 2 - Notas estudiantes" << endl;
+
+    for(int i = 0; i < 4; i++){
+        cout << "Ingrese nota: ";
+        cin >> notas[i];
+    }
+
+    mostrarNotas(notas, 4);
+
+    return 0;
+}
+
+---------------------------------------------------------------
+
+
+
+
+===============================================================
+=== EJERCICIO 3 - DEL POZO JOEL - SUMA Y ELIMINAR DATO ========
+===============================================================
+
+#include <iostream>
+using namespace std;
+
+/*
+Descripcion: Lee 5 numeros, elimina un numero segun el usuario y calcula la suma 
+usando paso por referencia.
+*/
+
+void mostrar(int arr[], int tam){
+    for(int i = 0; i < tam; i++){
+        cout << arr[i] << " ";
+    }
+    cout << endl;
+}
+
+void sumar(int arr[], int tam, int &resultado){
+    resultado = 0;
+    for(int i = 0; i < tam; i++){
+        resultado += arr[i];
+    }
+}
+
+int main(){
+    int arr[5], eliminar, sumaTotal;
+
+    for(int i = 0; i < 5; i++){
+        cout << "Ingrese un numero: ";
+        cin >> arr[i];
+    }
+
+    cout << "Arreglo original: ";
+    mostrar(arr, 5);
+
+    cout << "Ingrese el numero que desea eliminar: ";
+    cin >> eliminar;
+
+    for(int i = 0; i < 5; i++){
+        if(arr[i] == eliminar){
+            arr[i] = 0;
+        }
+    }
+
+    cout << "Arreglo actualizado: ";
+    mostrar(arr, 5);
+
+    sumar(arr, 5, sumaTotal);
+    cout << "Suma total: " << sumaTotal << endl;
+
+    return 0;
+}
+
+---------------------------------------------------------------
+
+
+
+
+===============================================================
+=== EJERCICIO 4 - DEL POZO JOEL - MAYOR DEL ARREGLO ===========
+===============================================================
+
+#include <iostream>
+using namespace std;
+
+/*
+Descripcion: Encuentra el numero mayor del arreglo usando paso por referencia.
+*/
+
+void encontrarMayor(int arr[], int tam, int &mayor){
+    mayor = arr[0];
+    for(int i = 1; i < tam; i++){
+        if(arr[i] > mayor){
+            mayor = arr[i];
+        }
+    }
+}
+
+int main(){
+    int arr[5], mayor;
+
+    for(int i = 0; i < 5; i++){
+        cout << "Ingrese numero: ";
+        cin >> arr[i];
+    }
+
+    encontrarMayor(arr, 5, mayor);
+
+    cout << "Mayor: " << mayor << endl;
+
+    return 0;
+}
+
+---------------------------------------------------------------
+
+
+
+
+===============================================================
+=== EJERCICIO 5 - DEL POZO JOEL - MULTIPLICAR POR VALOR =======
+===============================================================
+
+#include <iostream>
+using namespace std;
+
+/*
+Descripcion: Multiplica el arreglo sin modificar los valores reales.
+*/
+
+void multiplicar(int arr[], int tam, int mult){
+    for(int i = 0; i < tam; i++){
+        cout << arr[i] * mult << " ";
+    }
+    cout << endl;
+}
+
+int main(){
+    int arr[5], mult;
+
+    for(int i = 0; i < 5; i++){
+        cout << "Ingrese numero: ";
+        cin >> arr[i];
+    }
+
+    cout << "Ingrese multiplicador: ";
+    cin >> mult;
+
+    multiplicar(arr, 5, mult);
+
+    return 0;
+}
+
+---------------------------------------------------------------
+
+
+
+
+===============================================================
+=== EJERCICIO 6 - DEL POZO JOEL - CONTAR PARES ================
+===============================================================
+
+#include <iostream>
+using namespace std;
+
+/*
+Descripcion: Cuenta cuantos numeros pares hay en el arreglo.
+*/
+
+int contarPares(int arr[], int tam){
+    int cont = 0;
+    for(int i = 0; i < tam; i++){
+        if(arr[i] % 2 == 0){
+            cont++;
+        }
+    }
+    return cont;
+}
+
+int main(){
+    int arr[5];
+
+    for(int i = 0; i < 5; i++){
+        cout << "Ingrese numero: ";
+        cin >> arr[i];
+    }
+
+    cout << "Cantidad de pares: " << contarPares(arr, 5) << endl;
+
+    return 0;
+}
+
+---------------------------------------------------------------
+
+
+
+
+===============================================================
+=== EJERCICIO 8 - DEL POZO JOEL - PROMEDIO ====================
+===============================================================
+
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+/*
+Descripcion: Calcula el promedio del arreglo usando return.
+*/
+
+double promedio(int arr[], int tam){
+    int suma = 0;
+    for(int i = 0; i < tam; i++){
+        suma += arr[i];
+    }
+    return (double)suma / tam;
+}
+
+int main(){
+    int arr[5];
+
+    for(int i = 0; i < 5; i++){
+        cout << "Ingrese numero: ";
+        cin >> arr[i];
+    }
+
+    cout << fixed << setprecision(2);
+    cout << "Promedio: " << promedio(arr, 5) << endl;
+
+    return 0;
+}
+
+---------------------------------------------------------------
+
+
+
+
+===============================================================
+=== EJERCICIO 9 - DEL POZO JOEL - FACTURA =====================
+===============================================================
+
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+/*
+Descripcion: Calcula subtotal, descuentos y total usando varias funciones.
+*/
+
+void cargar(string &nombre, double &precio, int &cantidad){
+    cout << "Producto: ";
+    cin >> nombre;
+    cout << "Precio unitario: ";
+    cin >> precio;
+    cout << "Cantidad: ";
+    cin >> cantidad;
+}
+
+double subtotal(double precio, int cantidad){
+    return precio * cantidad;
+}
+
+double descuentos(double sub, int cantidad){
+    double d = 0;
+    if(cantidad == 2) d += sub * 0.10;
+    else if(cantidad >= 3) d += sub * 0.15;
+    if(sub > 200) d += sub * 0.05;
+    return d;
+}
+
+void calcularTotal(double sub, double desc, double &total){
+    total = sub - desc;
+}
+
+void factura(string nombre, double sub, double desc, double total){
+    cout << fixed << setprecision(2);
+    cout << "Subtotal: $" << sub << endl;
+    cout << "Descuentos: $" << desc << endl;
+    cout << "Total: $" << total << endl;
+}
+
+int main(){
+    string nombre;
+    double precio, sub, desc, total;
+    int cantidad;
+
+    cargar(nombre, precio, cantidad);
+    sub = subtotal(precio, cantidad);
+    desc = descuentos(sub, cantidad);
+    calcularTotal(sub, desc, total);
+    factura(nombre, sub, desc, total);
+
+    return 0;
+}
+
+---------------------------------------------------------------
+
+
+
+
+===============================================================
+=== EJERCICIO 10 - DEL POZO JOEL - TARJETA METRO BUS ==========
+===============================================================
+
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+/*
+Descripcion: Simula una tarjeta electronica con recarga y pago de pasajes.
+*/
+
+void recargar(double &saldo, double monto){
+    saldo += monto;
+}
+
+bool pagar(double &saldo, double tarifa){
+    if(saldo >= tarifa){
+        saldo -= tarifa;
+        return true;
+    }
+    return false;
+}
+
+void estado(double saldo, int pasadas){
+    cout << fixed << setprecision(2);
+    cout << "Saldo: $" << saldo << endl;
+    cout << "Pasadas: " << pasadas << endl;
+}
+
+int main(){
+    double saldo = 0, monto, tarifa = 0.45;
+    int pasadas = 0;
+
+    cout << "Ingrese monto a recargar: ";
+    cin >> monto;
+
+    recargar(saldo, monto);
+    estado(saldo, pasadas);
+
+    cout << "Pagando..." << endl;
+    if(pagar(saldo, tarifa)){
+        pasadas++;
+        estado(saldo, pasadas);
+    }
+
+    cout << "Pagando..." << endl;
+    if(pagar(saldo, tarifa)){
+        pasadas++;
+        estado(saldo, pasadas);
+    }
+
+    return 0;
+}
+
+---------------------------------------------------------------
